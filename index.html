@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Wishlist</title>
-<meta name="description" content="A curated collection of tech, gear, and design objects I'm keeping an eye on.">
+<meta name="description" content="A curated collection of tech, gear, and design objects I&#x27;m keeping an eye on.">
 <link rel="icon" href="favicon.ico">
 <style>
   :root {
@@ -48,6 +48,14 @@
   .meta { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
   .cat { font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
   .price { font-size: .9rem; background: rgba(255,255,255,.1); padding: .15rem .6rem; border-radius: 999px; }
+  /* phones: two columns, so a screen shows four items instead of one and a half */
+  @media (max-width: 40rem) {
+    main { padding: 2rem .75rem; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    .body { padding: .6rem .7rem .7rem; }
+    h3 { font-size: .9rem; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .meta { flex-wrap: wrap; }
+  }
   footer { text-align: center; color: #6b7280; font-size: .75rem; margin-top: 3rem; }
 </style>
 </head>
@@ -55,7 +63,7 @@
 <main>
   <header>
     <h1>My Wishlist</h1>
-    <p>A curated collection of tech, gear, and design objects I'm keeping an eye on.</p>
+    <p>A curated collection of tech, gear, and design objects I&#x27;m keeping an eye on.</p>
   </header>
   <nav aria-label="Filter by category">
       <button data-cat="" aria-pressed="true">All</button>

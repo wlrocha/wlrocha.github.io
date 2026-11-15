@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alejo&#x27;s Wishlist</title>
+<meta name="description" content="Pokémon, LEGO and Mario things Alejo picked out himself.">
+<link rel="icon" href="../favicon.ico">
+<style>
+  :root {
+    --bg1: #111827; --bg2: #1e293b; --bg3: #000;
+    --card: rgba(255,255,255,.08); --card-hover: rgba(255,255,255,.15);
+    --border: rgba(255,255,255,.16); --text: rgba(255,255,255,.92);
+    --muted: #94a3b8; --accent: #facc15;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, var(--bg1), var(--bg2) 50%, var(--bg3)) fixed;
+  }
+  main { max-width: 80rem; margin: 0 auto; padding: 3rem 1rem; }
+  header { text-align: center; margin-bottom: 2.5rem; }
+  h1 {
+    font-size: clamp(2.75rem, 8vw, 4.5rem); font-weight: 800; letter-spacing: -.03em;
+    margin: 0 0 .75rem; background: linear-gradient(90deg, var(--accent), #6b7280);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  header p { color: var(--muted); font-size: 1.15rem; max-width: 40rem; margin: 0 auto; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: 2.5rem; }
+  nav button {
+    font: inherit; font-size: .9rem; color: var(--text); cursor: pointer;
+    background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: .35rem .9rem;
+  }
+  nav button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #0b1220; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.5rem; }
+  .card {
+    display: block; text-decoration: none; color: inherit; overflow: hidden;
+    background: var(--card); border: 1px solid var(--border); border-radius: 1rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,.3); transition: transform .25s, background .25s;
+  }
+  .card:hover, .card:focus-visible { transform: translateY(-3px); background: var(--card-hover); }
+  .card[hidden] { display: none; }
+  .img { aspect-ratio: 4/3; background: #fff; display: grid; place-items: center; overflow: hidden; }
+  .img img { width: 100%; height: 100%; object-fit: contain; }
+  .body { padding: .9rem 1rem 1rem; }
+  h3 { font-size: 1rem; font-weight: 600; margin: 0 0 .6rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .meta { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+  .cat { font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .price { font-size: .9rem; background: rgba(255,255,255,.1); padding: .15rem .6rem; border-radius: 999px; }
+  /* phones: two columns, so a screen shows four items instead of one and a half */
+  @media (max-width: 40rem) {
+    main { padding: 2rem .75rem; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    .body { padding: .6rem .7rem .7rem; }
+    h3 { font-size: .9rem; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .meta { flex-wrap: wrap; }
+  }
+  footer { text-align: center; color: #6b7280; font-size: .75rem; margin-top: 3rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Alejo&#x27;s Wishlist</h1>
+    <p>Pokémon, LEGO and Mario things Alejo picked out himself.</p>
+  </header>
+  <nav aria-label="Filter by category">
+      <button data-cat="" aria-pressed="true">All</button>
+      <button data-cat="Games">Games</button>
+      <button data-cat="LEGO Mario">LEGO Mario</button>
+      <button data-cat="LEGO Pokémon">LEGO Pokémon</button>
+      <button data-cat="Pokémon toys">Pokémon toys</button>
+  </nav>
+  <div class="grid">
+      <a class="card" href="https://www.intertoys.nl/lego-pokemon-pokeball-met-trainer-scenes-72154" target="_blank" rel="noopener noreferrer" data-cat="LEGO Pokémon">
+        <div class="img"><img src="images/lego_pokeball_72154.jpg" alt="Pokéball with Trainer Scenes (72154)" loading="lazy"></div>
+        <div class="body">
+          <h3>Pokéball with Trainer Scenes (72154)</h3>
+          <div class="meta"><span class="cat">LEGO Pokémon</span><span class="price">€194.99</span></div>
+        </div>
+      </a>
+      <a class="card" href="https://www.amazon.de/-/en/dp/B0GK7ZVTVR" target="_blank" rel="noopener noreferrer" data-cat="LEGO Pokémon">
+        <div class="img"><img src="images/lego_mewtwo_lab_breakout_72163.jpg" alt="Smart Play: Mewtwo&#x27;s Lab Breakout (72163)" loading="lazy"></div>
+        <div class="body">
+          <h3>Smart Play: Mewtwo&#x27;s Lab Breakout (72163)</h3>
+          <div class="meta"><span class="cat">LEGO Pokémon</span><span class="price">€51.90</span></div>
+        </div>
+      </a>
+      <a class="card" href="https://www.amazon.de/-/en/dp/B0GK78HS5P" target="_blank" rel="noopener noreferrer" data-cat="LEGO Pokémon">
+        <div class="img"><img src="images/lego_mew_drone_search_72161.jpg" alt="Smart Play: Drone Search for Mew (72161)" loading="lazy"></div>
+        <div class="body">
+          <h3>Smart Play: Drone Search for Mew (72161)</h3>
+          <div class="meta"><span class="cat">LEGO Pokémon</span><span class="price">€49.99</span></div>
+        </div>
+      </a>
+      <a class="card" href="https://www.bol.com/nl/nl/p/lego-super-mario-72051-donkey-kong-arcadekast-72051/9300000265640024/" target="_blank" rel="noopener noreferrer" data-cat="LEGO Mario">
+        <div class="img"><img src="images/lego_donkey_kong_arcade_72051.jpg" alt="Donkey Kong Arcade Cabinet (72051)" loading="lazy"></div>
+        <div class="body">
+          <h3>Donkey Kong Arcade Cabinet (72051)</h3>
+          <div class="meta"><span class="cat">LEGO Mario</span><span class="price">€125</span></div>
+        </div>
+      </a>
+      <a class="card" href="https://www.bol.com/nl/nl/p/lego-super-mario-uitbreidingsset-diddy-kongs-mijnwagenrit-71425/9300000150268308/" target="_blank" rel="noopener noreferrer" data-cat="LEGO Mario">
+        <div class="img"><img src="images/lego_diddy_kong_mine_cart_71425.jpg" alt="Diddy Kong&#x27;s Mine Cart Ride (71425)" loading="lazy"></div>
+        <div class="body">
+          <h3>Diddy Kong&#x27;s Mine Cart Ride (71425)</h3>
+          <div class="meta"><span class="cat">LEGO Mario</span><span class="price">€96.99</span></div>
+        </div>
+      </a>
+      <a class="card" href="https://www.bol.com/nl/nl/p/lego-nabbit-bij-toads-winkeltje-71429/9300000157956199/" target="_blank" rel="noopener noreferrer" data-cat="LEGO Mario">
+        <div class="img"><img src="images/lego_nabbit_toad_shop_71429.jpg" alt="Nabbit at Toad&#x27;s Shop (71429)" loading="lazy"></div>
+        <div class="body">
+          <h3>Nabbit at Toad&#x27;s Shop (71429)</h3>
+          <div class="meta"><span class="cat">LEGO Mario</span><span class="price">€35.99</span></div>
+        </div>
+      </a>
+      <a class="card" href="https://www.bol.com/nl/nl/p/yoshi-and-the-mysterious-book-nintendo-switch-2/9300000267826680/" target="_blank" rel="noopener noreferrer" data-cat="Games">
+        <div class="img"><img src="images/yoshi_mysterious_book.jpg" alt="Yoshi and the Mysterious Book (Switch 2)" loading="lazy"></div>
+        <div class="body">
+          <h3>Yoshi and the Mysterious Book (Switch 2)</h3>
+          <div class="meta"><span class="cat">Games</span><span class="price">€54.99</span></div>
+        </div>
+      </a>
+      <a class="card" href="https://www.intertoys.nl/pokemon-gevechtsfiguur-pakket-mew-en-mewtwo" target="_blank" rel="noopener noreferrer" data-cat="Pokémon toys">
+        <div class="img"><img src="images/mew_mewtwo_battle_figures.jpg" alt="Mew &amp; Mewtwo Battle Figure Pack" loading="lazy"></div>
+        <div class="body">
+          <h3>Mew &amp; Mewtwo Battle Figure Pack</h3>
+          <div class="meta"><span class="cat">Pokémon toys</span><span class="price">€19.99</span></div>
+        </div>
+      </a>
+      <a class="card" href="https://aniworld4u.com/nl/pokemon-funko-pop-greninja" target="_blank" rel="noopener noreferrer" data-cat="Pokémon toys">
+        <div class="img"><img src="images/funko_greninja.jpg" alt="Funko Pop! Pokémon Greninja" loading="lazy"></div>
+        <div class="body">
+          <h3>Funko Pop! Pokémon Greninja</h3>
+          <div class="meta"><span class="cat">Pokémon toys</span><span class="price">€17.95</span></div>
+        </div>
+      </a>
+      <a class="card" href="https://www.amazon.nl/-/en/dp/B0DLLL9XJJ" target="_blank" rel="noopener noreferrer" data-cat="Pokémon toys">
+        <div class="img"><img src="images/pokemon_transforming_backpack.jpg" alt="Transforming Backpack Playset with Pikachu" loading="lazy"></div>
+        <div class="body">
+          <h3>Transforming Backpack Playset with Pikachu</h3>
+          <div class="meta"><span class="cat">Pokémon toys</span><span class="price">€50.83</span></div>
+        </div>
+      </a>
+  </div>
+  <footer>10 items</footer>
+</main>
+<script>
+  const buttons = document.querySelectorAll('nav button');
+  const cards = document.querySelectorAll('.card');
+  buttons.forEach(b => b.addEventListener('click', () => {
+    buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
+    cards.forEach(c => c.hidden = b.dataset.cat !== '' && c.dataset.cat !== b.dataset.cat);
+  }));
+</script>
+</body>
+</html>
