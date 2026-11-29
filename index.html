@@ -5,58 +5,72 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Wishlist</title>
 <meta name="description" content="A curated collection of tech, gear, and design objects I&#x27;m keeping an eye on.">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.ico">
+<link rel="preload" href="fonts/young-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  /* Wrapping-table: product plates on a grey table, the list's name on a strip of coloured
+     parcel tape (the per-list accent from list.json). No green, no gradient text.
+     DESIGN.md is the contract. */
+  @font-face { font-family: "Young Serif"; font-weight: 400; font-display: swap; src: url(fonts/young-serif-400-latin.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family: "Young Serif"; font-weight: 400; font-display: swap; src: url(fonts/young-serif-400-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+  @font-face { font-family: "Public Sans"; font-weight: 400 700; font-display: swap; src: url(fonts/public-sans-latin.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family: "Public Sans"; font-weight: 400 700; font-display: swap; src: url(fonts/public-sans-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
   :root {
-    --bg1: #111827; --bg2: #1e293b; --bg3: #000;
-    --card: rgba(255,255,255,.08); --card-hover: rgba(255,255,255,.15);
-    --border: rgba(255,255,255,.16); --text: rgba(255,255,255,.92);
-    --muted: #94a3b8; --accent: #60a5fa;
+    --bg: #ECEDEF; --plate: #FFFFFF; --ink: #141518; --muted: #5C6068; --line: #D6D8DC;
+    --accent: #2F6BDB; --accent-ink: #FFFFFF;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121315; --plate: #1B1C1F; --ink: #EDEDEB; --muted: #A0A4AC; --line: #2C2E33; color-scheme: dark; }
   }
   * { box-sizing: border-box; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   body {
-    margin: 0; min-height: 100vh; color: var(--text);
-    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: linear-gradient(135deg, var(--bg1), var(--bg2) 50%, var(--bg3)) fixed;
+    margin: 0; min-height: 100vh; color: var(--ink); background: var(--bg);
+    font: 16px/1.5 "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-variant-numeric: tabular-nums;
   }
-  main { max-width: 80rem; margin: 0 auto; padding: 3rem 1rem; }
-  header { text-align: center; margin-bottom: 2.5rem; }
+  main { max-width: 80rem; margin: 0 auto; padding: 3.5rem 1.25rem 3rem; }
+  header { margin-bottom: 2.25rem; }
+  /* Signature: the list name is printed on a strip of parcel tape, a little crooked. */
   h1 {
-    font-size: clamp(2.75rem, 8vw, 4.5rem); font-weight: 800; letter-spacing: -.03em;
-    margin: 0 0 .75rem; background: linear-gradient(90deg, var(--accent), #6b7280);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
+    display: inline-block; margin: 0 0 1rem; padding: .12em .45em .18em;
+    font: 400 clamp(2.4rem, 7vw, 4rem)/1.05 "Young Serif", Georgia, serif; letter-spacing: -.01em;
+    background: var(--accent); color: var(--accent-ink); transform: rotate(-1.2deg);
+    clip-path: polygon(0 4%, 2% 0, 4% 5%, 6% 0, 8% 4%, 100% 0, 100% 96%, 98% 100%, 96% 95%, 94% 100%, 92% 96%, 0 100%);
   }
-  header p { color: var(--muted); font-size: 1.15rem; max-width: 40rem; margin: 0 auto; }
-  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: 2.5rem; }
+  header p { color: var(--muted); font-size: 1.1rem; max-width: 40rem; margin: 0; }
+  nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-bottom: 1.75rem; border-bottom: 1px solid var(--line); }
   nav button {
-    font: inherit; font-size: .9rem; color: var(--text); cursor: pointer;
-    background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: .35rem .9rem;
+    font: inherit; font-size: .95rem; color: var(--muted); cursor: pointer; background: none; border: 0;
+    padding: .5rem 0 .55rem; border-bottom: 3px solid transparent; margin-bottom: -1px;
   }
-  nav button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #0b1220; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.5rem; }
-  .card {
-    display: block; text-decoration: none; color: inherit; overflow: hidden;
-    background: var(--card); border: 1px solid var(--border); border-radius: 1rem;
-    box-shadow: 0 10px 25px rgba(0,0,0,.3); transition: transform .25s, background .25s;
-  }
-  .card:hover, .card:focus-visible { transform: translateY(-3px); background: var(--card-hover); }
+  nav button:hover { color: var(--ink); }
+  nav button[aria-pressed="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 2rem 1.5rem; }
+  .card { display: block; text-decoration: none; color: inherit; }
   .card[hidden] { display: none; }
-  .img { aspect-ratio: 4/3; background: #fff; display: grid; place-items: center; overflow: hidden; }
-  .img img { width: 100%; height: 100%; object-fit: contain; }
-  .body { padding: .9rem 1rem 1rem; }
-  h3 { font-size: 1rem; font-weight: 600; margin: 0 0 .6rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .meta { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
-  .cat { font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
-  .price { font-size: .9rem; background: rgba(255,255,255,.1); padding: .15rem .6rem; border-radius: 999px; }
-  /* phones: two columns, so a screen shows four items instead of one and a half */
+  .img { aspect-ratio: 4/3; background: #fff; display: grid; place-items: center; overflow: hidden; border-radius: 4px; border: 1px solid var(--line); }
+  .img img { width: 100%; height: 100%; object-fit: contain; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+  .card:hover .img img, .card:focus-visible .img img { transform: scale(1.04); }
+  .body { padding: .7rem .1rem 0; }
+  h3 { font-size: 1rem; font-weight: 600; margin: 0 0 .25rem; line-height: 1.35; }
+  .card:hover h3 { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .meta { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+  .cat { font-size: .85rem; color: var(--muted); }
+  .price { font-weight: 600; }
   @media (max-width: 40rem) {
-    main { padding: 2rem .75rem; }
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-    .body { padding: .6rem .7rem .7rem; }
-    h3 { font-size: .9rem; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    main { padding: 2.25rem .9rem 2rem; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem .75rem; }
+    h3 { font-size: .92rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .meta { flex-wrap: wrap; }
+    nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    nav button { flex: none; }
   }
-  footer { text-align: center; color: #6b7280; font-size: .75rem; margin-top: 3rem; }
+  @media (prefers-reduced-motion: reduce) { .img img { transition: none; } .card:hover .img img { transform: none; } }
+  footer { color: var(--muted); font-size: .8rem; margin-top: 3rem; }
 </style>
 </head>
 <body>
