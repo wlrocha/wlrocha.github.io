@@ -7,244 +7,252 @@
 <meta name="description" content="A curated collection of tech, gear, and design objects I&#x27;m keeping an eye on.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.ico">
-<link rel="preload" href="fonts/young-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  /* Wrapping-table: product plates on a grey table, the list's name on a strip of coloured
-     parcel tape (the per-list accent from list.json). No green, no gradient text.
-     DESIGN.md is the contract. */
-  @font-face { font-family: "Young Serif"; font-weight: 400; font-display: swap; src: url(fonts/young-serif-400-latin.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-  @font-face { font-family: "Young Serif"; font-weight: 400; font-display: swap; src: url(fonts/young-serif-400-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+  /* Editorial wishlist (Walter's reference: a magazine card grid). A giant ghost of the
+     list's name behind the page, a band tinted in the list's accent holding a centred
+     Bodoni title, white product cards with the photo inset, category and price over a
+     hairline, the name in serif and a solid black button. No green. DESIGN.md is the contract. */
+  @font-face { font-family: "Bodoni Moda"; font-weight: 400 900; font-display: swap; src: url(fonts/bodoni-moda-latin.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family: "Bodoni Moda"; font-weight: 400 900; font-display: swap; src: url(fonts/bodoni-moda-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
   @font-face { font-family: "Public Sans"; font-weight: 400 700; font-display: swap; src: url(fonts/public-sans-latin.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
   @font-face { font-family: "Public Sans"; font-weight: 400 700; font-display: swap; src: url(fonts/public-sans-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
   :root {
-    --bg: #ECEDEF; --plate: #FFFFFF; --ink: #141518; --muted: #5C6068; --line: #D6D8DC;
-    --accent: #2F6BDB; --accent-ink: #FFFFFF;
+    --bg: #F4F6F8; --plate: #FFFFFF; --ink: #141518; --muted: #575C64; --line: #3A3D42;
+    --ghost: #E6EAEE; --btn: #141518; --btn-ink: #FFFFFF;
+    --accent: #2F6BDB;
+    --band: color-mix(in oklch, var(--accent) 16%, #FFFFFF);
+    --shadow: 0 1px 2px rgba(20,28,40,.06), 0 8px 20px -10px rgba(20,28,40,.22);
+    --serif: "Bodoni Moda", "Didot", Georgia, serif;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #121315; --plate: #1B1C1F; --ink: #EDEDEB; --muted: #A0A4AC; --line: #2C2E33; color-scheme: dark; }
+    :root {
+      --bg: #111214; --plate: #1B1C1F; --ink: #EDEDEB; --muted: #A0A4AC; --line: #8A8F97;
+      --ghost: #1A1C1F; --btn: #EDEDEB; --btn-ink: #141518;
+      --band: color-mix(in oklch, var(--accent) 18%, #16171A);
+      --shadow: 0 1px 2px rgba(0,0,0,.5), 0 10px 26px -14px rgba(0,0,0,.9);
+      color-scheme: dark;
+    }
   }
   * { box-sizing: border-box; }
-  ::selection { background: var(--accent); color: var(--accent-ink); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  ::selection { background: var(--accent); color: #FFFFFF; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   body {
-    margin: 0; min-height: 100vh; color: var(--ink); background: var(--bg);
+    margin: 0; min-height: 100vh; color: var(--ink); background: var(--bg); overflow-x: hidden;
     font: 16px/1.5 "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     font-variant-numeric: tabular-nums;
   }
-  main { max-width: 80rem; margin: 0 auto; padding: 3.5rem 1.25rem 3rem; }
-  header { margin-bottom: 2.25rem; }
-  /* Signature: the list name is printed on a strip of parcel tape, a little crooked. */
-  h1 {
-    display: inline-block; margin: 0 0 1rem; padding: .12em .45em .18em;
-    font: 400 clamp(2.4rem, 7vw, 4rem)/1.05 "Young Serif", Georgia, serif; letter-spacing: -.01em;
-    background: var(--accent); color: var(--accent-ink); transform: rotate(-1.2deg);
-    clip-path: polygon(0 4%, 2% 0, 4% 5%, 6% 0, 8% 4%, 100% 0, 100% 96%, 98% 100%, 96% 95%, 94% 100%, 92% 96%, 0 100%);
+  /* Signature: the list's name, enormous and faint, behind the band (top and bottom). */
+  .ghost {
+    margin: 0; text-align: center; white-space: nowrap; pointer-events: none; user-select: none;
+    font: 400 clamp(5rem, 17vw, 15rem)/1 var(--serif); letter-spacing: -.02em; color: var(--ghost);
   }
-  header p { color: var(--muted); font-size: 1.1rem; max-width: 40rem; margin: 0; }
-  nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-bottom: 1.75rem; border-bottom: 1px solid var(--line); }
+  .ghost.top { margin: .05em 0 -.42em; }
+  .ghost.bottom { margin: -.5em 0 0; }
+  main { position: relative; max-width: 80rem; margin: 0 auto; padding: 0 1.25rem; }
+  .band { position: relative; background: var(--band); padding: 3rem clamp(1rem, 3vw, 2.5rem) 3.25rem; }
+  header { text-align: center; margin-bottom: 1.75rem; }
+  h1 { margin: 0; font: 600 clamp(2.6rem, 7vw, 5rem)/1 var(--serif); letter-spacing: -.015em; }
+  header p { color: var(--muted); font-size: 1.05rem; max-width: 38rem; margin: .9rem auto 0; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.5rem; margin-bottom: 2rem; }
   nav button {
     font: inherit; font-size: .95rem; color: var(--muted); cursor: pointer; background: none; border: 0;
-    padding: .5rem 0 .55rem; border-bottom: 3px solid transparent; margin-bottom: -1px;
+    padding: .35rem 0; border-bottom: 1px solid transparent;
   }
   nav button:hover { color: var(--ink); }
-  nav button[aria-pressed="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 2rem 1.5rem; }
-  .card { display: block; text-decoration: none; color: inherit; }
+  nav button[aria-pressed="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.5rem; }
+  .card {
+    display: flex; flex-direction: column; text-decoration: none; color: inherit;
+    background: var(--plate); padding: 1.25rem 1.25rem 1.1rem; box-shadow: var(--shadow);
+  }
   .card[hidden] { display: none; }
-  .img { aspect-ratio: 4/3; background: #fff; display: grid; place-items: center; overflow: hidden; border-radius: 4px; border: 1px solid var(--line); }
+  .img { aspect-ratio: 4/3; background: #fff; display: grid; place-items: center; overflow: hidden; }
   .img img { width: 100%; height: 100%; object-fit: contain; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
   .card:hover .img img, .card:focus-visible .img img { transform: scale(1.04); }
-  .body { padding: .7rem .1rem 0; }
-  h3 { font-size: 1rem; font-weight: 600; margin: 0 0 .25rem; line-height: 1.35; }
-  .card:hover h3 { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-  .meta { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
-  .cat { font-size: .85rem; color: var(--muted); }
+  /* category on the left, price on the right, over a hairline */
+  .meta {
+    display: flex; justify-content: space-between; align-items: baseline; gap: .5rem;
+    margin-top: 1.1rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); font-size: .82rem;
+  }
+  .cat { color: var(--muted); }
   .price { font-weight: 600; }
+  h3 { flex: 1; margin: .7rem 0 1rem; font: 600 1.3rem/1.22 var(--serif); }
+  .go {
+    align-self: flex-end; background: var(--btn); color: var(--btn-ink); font-size: .9rem; font-weight: 600;
+    padding: .5rem .95rem; transition: opacity .15s;
+  }
+  .card:hover .go { opacity: .86; }
   @media (max-width: 40rem) {
-    main { padding: 2.25rem .9rem 2rem; }
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem .75rem; }
-    h3 { font-size: .92rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .meta { flex-wrap: wrap; }
-    nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    main { padding: 0 .75rem; }
+    .band { padding: 2rem .75rem 2.25rem; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    .card { padding: .7rem .7rem .75rem; }
+    .meta { margin-top: .7rem; font-size: .75rem; }
+    h3 { font-size: 1.02rem; margin: .5rem 0 .7rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .go { font-size: .8rem; padding: .4rem .7rem; }
+    nav { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
     nav button { flex: none; }
   }
-  @media (prefers-reduced-motion: reduce) { .img img { transition: none; } .card:hover .img img { transform: none; } }
-  footer { color: var(--muted); font-size: .8rem; margin-top: 3rem; }
+  @media (prefers-reduced-motion: reduce) { .img img, .go { transition: none; } .card:hover .img img { transform: none; } }
+  footer { color: var(--muted); font-size: .8rem; text-align: center; margin: 0 0 3rem; }
 </style>
 </head>
 <body>
+<p class="ghost top" aria-hidden="true">My Wishlist</p>
 <main>
-  <header>
-    <h1>My Wishlist</h1>
-    <p>A curated collection of tech, gear, and design objects I&#x27;m keeping an eye on.</p>
-  </header>
-  <nav aria-label="Filter by category">
+  <div class="band">
+    <header>
+      <h1>My Wishlist</h1>
+      <p>A curated collection of tech, gear, and design objects I&#x27;m keeping an eye on.</p>
+    </header>
+    <nav aria-label="Filter by category">
       <button data-cat="" aria-pressed="true">All</button>
       <button data-cat="Audio">Audio</button>
       <button data-cat="Carry">Carry</button>
       <button data-cat="Fitness">Fitness</button>
       <button data-cat="Games">Games</button>
       <button data-cat="Tech">Tech</button>
-  </nav>
-  <div class="grid">
+    </nav>
+    <div class="grid">
       <a class="card" href="https://www.fiio.nl/products/fiio-echo-mini" target="_blank" rel="noopener noreferrer" data-cat="Audio">
         <div class="img"><img src="images/fiio_echo_mini.webp" alt="FIIO Echo Mini" loading="lazy"></div>
-        <div class="body">
-          <h3>FIIO Echo Mini</h3>
-          <div class="meta"><span class="cat">Audio</span><span class="price">€69.95</span></div>
-        </div>
+        <div class="meta"><span class="cat">Audio</span><span class="price">€69.95</span></div>
+        <h3>FIIO Echo Mini</h3>
+        <span class="go">View</span>
       </a>
       <a class="card" href="https://davidmoralesh.com/product/sketchbook-leather-case-vol-6-50-blue-edition/" target="_blank" rel="noopener noreferrer" data-cat="Carry">
         <div class="img"><img src="images/sketchbook_leather_case.jpg" alt="SKETCHBOOK Leather Case" loading="lazy"></div>
-        <div class="body">
-          <h3>SKETCHBOOK Leather Case</h3>
-          <div class="meta"><span class="cat">Carry</span><span class="price">€82</span></div>
-        </div>
+        <div class="meta"><span class="cat">Carry</span><span class="price">€82</span></div>
+        <h3>SKETCHBOOK Leather Case</h3>
+        <span class="go">View</span>
       </a>
       <a class="card" href="https://soolla.co/products/soolla-studio-pouch-blackout" target="_blank" rel="noopener noreferrer" data-cat="Carry">
         <div class="img"><img src="images/soolla_studio_pouch_blackout.png" alt="Soolla Studio Pouch Blackout" loading="lazy"></div>
-        <div class="body">
-          <h3>Soolla Studio Pouch Blackout</h3>
-          <div class="meta"><span class="cat">Carry</span><span class="price">€42.95</span></div>
-        </div>
+        <div class="meta"><span class="cat">Carry</span><span class="price">€42.95</span></div>
+        <h3>Soolla Studio Pouch Blackout</h3>
+        <span class="go">View</span>
       </a>
       <a class="card" href="https://andliebe.com/products/zip-pencase" target="_blank" rel="noopener noreferrer" data-cat="Carry">
         <div class="img"><img src="images/zip_pencase__tochigi_leather_.jpg" alt="Zip Pencase [Tochigi Leather]" loading="lazy"></div>
-        <div class="body">
-          <h3>Zip Pencase [Tochigi Leather]</h3>
-          <div class="meta"><span class="cat">Carry</span><span class="price">€110</span></div>
-        </div>
+        <div class="meta"><span class="cat">Carry</span><span class="price">€110</span></div>
+        <h3>Zip Pencase [Tochigi Leather]</h3>
+        <span class="go">View</span>
       </a>
       <a class="card" href="https://www.on.com/en-nl/products/cloudpulse-m-3md3006/mens/wolf-black-shoes-3MD30063275" target="_blank" rel="noopener noreferrer" data-cat="Fitness">
         <div class="img"><img src="images/on_cloudpulse.png" alt="On Cloudpulse" loading="lazy"></div>
-        <div class="body">
-          <h3>On Cloudpulse</h3>
-          <div class="meta"><span class="cat">Fitness</span></div>
-        </div>
+        <div class="meta"><span class="cat">Fitness</span></div>
+        <h3>On Cloudpulse</h3>
+        <span class="go">View</span>
       </a>
       <a class="card" href="https://www.auditorium.de/nl/hifi/onderdelen/bronapparaten/digitaal-analoogomzetter/chord-mojo-2-dac-2025-portable-headphone-amplifier-black" target="_blank" rel="noopener noreferrer" data-cat="Audio">
         <div class="img"><img src="images/chord_mojo_2_dac.jpg" alt="Chord Mojo 2 DAC" loading="lazy"></div>
-        <div class="body">
-          <h3>Chord Mojo 2 DAC</h3>
-          <div class="meta"><span class="cat">Audio</span><span class="price">€499</span></div>
-        </div>
+        <div class="meta"><span class="cat">Audio</span><span class="price">€499</span></div>
+        <h3>Chord Mojo 2 DAC</h3>
+        <span class="go">View</span>
       </a>
       <a class="card" href="https://www.amazon.nl/FitLife-Verstelbare-Multifunctioneel-Krachtstation-Krachttraining/dp/B09PGQ66NV" target="_blank" rel="noopener noreferrer" data-cat="Fitness">
         <div class="img"><img src="images/dh_fitlife_power_tower_dip_station.jpg" alt="DH FitLife Power Tower Dip Station" loading="lazy"></div>
-        <div class="body">
-          <h3>DH FitLife Power Tower Dip Station</h3>
-          <div class="meta"><span class="cat">Fitness</span><span class="price">€114</span></div>
-        </div>
+        <div class="meta"><span class="cat">Fitness</span><span class="price">€114</span></div>
+        <h3>DH FitLife Power Tower Dip Station</h3>
+        <span class="go">View</span>
       </a>
       <a class="card" href="https://www.bergfreunde.nl/beastmaker-1000-series-trainingsbord/" target="_blank" rel="noopener noreferrer" data-cat="Fitness">
         <div class="img"><img src="images/beastmaker_1000_series___trainingsbord.jpg" alt="Beastmaker 1000 Series - Trainingsbord" loading="lazy"></div>
-        <div class="body">
-          <h3>Beastmaker 1000 Series - Trainingsbord</h3>
-          <div class="meta"><span class="cat">Fitness</span></div>
-        </div>
+        <div class="meta"><span class="cat">Fitness</span></div>
+        <h3>Beastmaker 1000 Series - Trainingsbord</h3>
+        <span class="go">View</span>
       </a>
       <a class="card" href="https://www.ayntec.com/products/ayn-thor?variant=46692546445504" target="_blank" rel="noopener noreferrer" data-cat="Games">
         <div class="img"><img src="images/ayn_thor__batch_2_pre_order_.jpg" alt="AYN Thor (Batch 2 Pre-order)" loading="lazy"></div>
-        <div class="body">
-          <h3>AYN Thor (Batch 2 Pre-order)</h3>
-          <div class="meta"><span class="cat">Games</span><span class="price">$249</span></div>
-        </div>
+        <div class="meta"><span class="cat">Games</span><span class="price">$249</span></div>
+        <h3>AYN Thor (Batch 2 Pre-order)</h3>
+        <span class="go">View</span>
       </a>
       <a class="card" href="https://www.bever.nl/p/mammut-alpine-chalk-bag-pofzak-H43D390004.html" target="_blank" rel="noopener noreferrer" data-cat="Fitness">
         <div class="img"><img src="images/mammut_alpine_chalk_bag_pofzak.jpg" alt="Mammut Alpine Chalk Bag Pofzak" loading="lazy"></div>
-        <div class="body">
-          <h3>Mammut Alpine Chalk Bag Pofzak</h3>
-          <div class="meta"><span class="cat">Fitness</span></div>
-        </div>
+        <div class="meta"><span class="cat">Fitness</span></div>
+        <h3>Mammut Alpine Chalk Bag Pofzak</h3>
+        <span class="go">View</span>
       </a>
       <a class="card" href="https://thenewsound.nl/products/qx13" target="_blank" rel="noopener noreferrer" data-cat="Audio">
         <div class="img"><img src="images/qx13.jpg" alt="FiiO QX13 DAC/AMP" loading="lazy"></div>
-        <div class="body">
-          <h3>FiiO QX13 DAC/AMP</h3>
-          <div class="meta"><span class="cat">Audio</span><span class="price">€239.95</span></div>
-        </div>
+        <div class="meta"><span class="cat">Audio</span><span class="price">€239.95</span></div>
+        <h3>FiiO QX13 DAC/AMP</h3>
+        <span class="go">View</span>
       </a>
       <a class="card" href="https://nl.aliexpress.com/item/1005008919392903.html" target="_blank" rel="noopener noreferrer" data-cat="Audio">
         <div class="img"><img src="images/fiio_m21.jpg" alt="FiiO M21 Android 13 Hi-Res muziekspeler MP3" loading="lazy"></div>
-        <div class="body">
-          <h3>FiiO M21 Android 13 Hi-Res muziekspeler MP3</h3>
-          <div class="meta"><span class="cat">Audio</span><span class="price">€329.69</span></div>
-        </div>
+        <div class="meta"><span class="cat">Audio</span><span class="price">€329.69</span></div>
+        <h3>FiiO M21 Android 13 Hi-Res muziekspeler MP3</h3>
+        <span class="go">View</span>
       </a>
       <a class="card" href="https://nl.aliexpress.com/item/1005010460304950.html" target="_blank" rel="noopener noreferrer" data-cat="Audio">
         <div class="img"><img src="images/fosi_audio_im4.jpg" alt="Fosi Audio IM4 HIFI in-ear bedrade oortelefoon" loading="lazy"></div>
-        <div class="body">
-          <h3>Fosi Audio IM4 HIFI in-ear bedrade oortelefoon</h3>
-          <div class="meta"><span class="cat">Audio</span><span class="price">€103.39</span></div>
-        </div>
+        <div class="meta"><span class="cat">Audio</span><span class="price">€103.39</span></div>
+        <h3>Fosi Audio IM4 HIFI in-ear bedrade oortelefoon</h3>
+        <span class="go">View</span>
       </a>
       <a class="card" href="https://www.meta.com/nl/ai-glasses/ray-ban-meta-wayfarer-matte-black-clear-gen-2/" target="_blank" rel="noopener noreferrer" data-cat="Tech">
         <div class="img"><img src="images/ray_ban_meta_wayfarer.png" alt="Ray-Ban Meta Wayfarer (Gen 2) AI glasses" loading="lazy"></div>
-        <div class="body">
-          <h3>Ray-Ban Meta Wayfarer (Gen 2) AI glasses</h3>
-          <div class="meta"><span class="cat">Tech</span><span class="price">€419</span></div>
-        </div>
+        <div class="meta"><span class="cat">Tech</span><span class="price">€419</span></div>
+        <h3>Ray-Ban Meta Wayfarer (Gen 2) AI glasses</h3>
+        <span class="go">View</span>
       </a>
       <a class="card" href="https://www.artandcraft.com/nl-nl/wiim-ultra-audio-streamer-space-grey-639949.html" target="_blank" rel="noopener noreferrer" data-cat="Audio">
         <div class="img"><img src="images/wiim_ultra_audio_streamer.jpg" alt="WiiM Ultra Audio Streamer" loading="lazy"></div>
-        <div class="body">
-          <h3>WiiM Ultra Audio Streamer</h3>
-          <div class="meta"><span class="cat">Audio</span><span class="price">€379</span></div>
-        </div>
+        <div class="meta"><span class="cat">Audio</span><span class="price">€379</span></div>
+        <h3>WiiM Ultra Audio Streamer</h3>
+        <span class="go">View</span>
       </a>
       <a class="card" href="https://www.coolblue.nl/product/968384/google-pixel-watch-4-zwart-45-mm.html" target="_blank" rel="noopener noreferrer" data-cat="Tech">
         <div class="img"><img src="images/google_pixel_watch_4_zwart_45_mm.jpeg" alt="Google Pixel Watch 4 Zwart 45 mm" loading="lazy"></div>
-        <div class="body">
-          <h3>Google Pixel Watch 4 Zwart 45 mm</h3>
-          <div class="meta"><span class="cat">Tech</span><span class="price">€377</span></div>
-        </div>
+        <div class="meta"><span class="cat">Tech</span><span class="price">€377</span></div>
+        <h3>Google Pixel Watch 4 Zwart 45 mm</h3>
+        <span class="go">View</span>
       </a>
       <a class="card" href="https://www.bol.com/nl/nl/p/boox-palma2-pro-e-reader-zwart-krachtige-6-13-kleuren-epaper-e-reader-in-smartphone-formaat-met-android-15-hybrid-sim-slot-en-google-play-store/9300000246467335/" target="_blank" rel="noopener noreferrer" data-cat="Tech">
         <div class="img"><img src="images/boox_palma2_pro.jpeg" alt="BOOX Palma2 Pro" loading="lazy"></div>
-        <div class="body">
-          <h3>BOOX Palma2 Pro</h3>
-          <div class="meta"><span class="cat">Tech</span><span class="price">€399</span></div>
-        </div>
+        <div class="meta"><span class="cat">Tech</span><span class="price">€399</span></div>
+        <h3>BOOX Palma2 Pro</h3>
+        <span class="go">View</span>
       </a>
       <a class="card" href="https://www.smartphonehoesjes.nl/s-pen-voor-de-samsung-galaxy-tab-s11-s11-ultra-wit.html" target="_blank" rel="noopener noreferrer" data-cat="Tech">
         <div class="img"><img src="images/samsung_s_pen.jpg" alt="Samsung S Pen" loading="lazy"></div>
-        <div class="body">
-          <h3>Samsung S Pen</h3>
-          <div class="meta"><span class="cat">Tech</span><span class="price">€56.99</span></div>
-        </div>
+        <div class="meta"><span class="cat">Tech</span><span class="price">€56.99</span></div>
+        <h3>Samsung S Pen</h3>
+        <span class="go">View</span>
       </a>
       <a class="card" href="https://www.amazon.nl/-/en/Clair-Obscur-Expedition-33-PS5/dp/B0DSJNG2QD" target="_blank" rel="noopener noreferrer" data-cat="Games">
         <div class="img"><img src="images/clair_obscur__expedition_33__ps5_.jpeg" alt="Clair Obscur: Expedition 33 [PS5]" loading="lazy"></div>
-        <div class="body">
-          <h3>Clair Obscur: Expedition 33 [PS5]</h3>
-          <div class="meta"><span class="cat">Games</span><span class="price">€44.43</span></div>
-        </div>
+        <div class="meta"><span class="cat">Games</span><span class="price">€44.43</span></div>
+        <h3>Clair Obscur: Expedition 33 [PS5]</h3>
+        <span class="go">View</span>
       </a>
       <a class="card" href="https://www.bol.com/nl/nl/p/nintendo-switch-2-pro-controller-zwart/9300000228511367/" target="_blank" rel="noopener noreferrer" data-cat="Games">
         <div class="img"><img src="images/nintendo_switch_2_pro_controller.jpeg" alt="Nintendo Switch 2 Pro Controller" loading="lazy"></div>
-        <div class="body">
-          <h3>Nintendo Switch 2 Pro Controller</h3>
-          <div class="meta"><span class="cat">Games</span></div>
-        </div>
+        <div class="meta"><span class="cat">Games</span></div>
+        <h3>Nintendo Switch 2 Pro Controller</h3>
+        <span class="go">View</span>
       </a>
       <a class="card" href="https://store.nintendo.nl/nl/nintendo-gamecube-gcn-controller-nintendo-classics-000000000010015326" target="_blank" rel="noopener noreferrer" data-cat="Games">
         <div class="img"><img src="images/nintendo_gamecube__gcn__controller.jpg" alt="Nintendo GameCube (GCN) Controller" loading="lazy"></div>
-        <div class="body">
-          <h3>Nintendo GameCube (GCN) Controller</h3>
-          <div class="meta"><span class="cat">Games</span><span class="price">€69.99</span></div>
-        </div>
+        <div class="meta"><span class="cat">Games</span><span class="price">€69.99</span></div>
+        <h3>Nintendo GameCube (GCN) Controller</h3>
+        <span class="go">View</span>
       </a>
       <a class="card" href="https://nuphy.com/products/nuphy-node-75-low-profile?variant=43634531532909" target="_blank" rel="noopener noreferrer" data-cat="Tech">
         <div class="img"><img src="images/nuphy_node_75.jpg" alt="NuPhy Node 75" loading="lazy"></div>
-        <div class="body">
-          <h3>NuPhy Node 75</h3>
-          <div class="meta"><span class="cat">Tech</span><span class="price">$99.95</span></div>
-        </div>
+        <div class="meta"><span class="cat">Tech</span><span class="price">$99.95</span></div>
+        <h3>NuPhy Node 75</h3>
+        <span class="go">View</span>
       </a>
+    </div>
   </div>
-  <footer>22 items</footer>
 </main>
+<p class="ghost bottom" aria-hidden="true">My Wishlist</p>
+<footer>22 items</footer>
 <script>
   const buttons = document.querySelectorAll('nav button');
   const cards = document.querySelectorAll('.card');
